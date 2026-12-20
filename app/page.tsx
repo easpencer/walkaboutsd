@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Instagram, ArrowRight } from 'lucide-react'
+import { Instagram } from 'lucide-react'
 import Link from 'next/link'
 import { Logo } from '@/components/Logo'
 
@@ -15,9 +15,6 @@ const backgroundImages = [
 ]
 
 export default function ComingSoonPage() {
-  const [email, setEmail] = useState('')
-  const [showForm, setShowForm] = useState(false)
-  const [subscribed, setSubscribed] = useState(false)
   const [currentBg, setCurrentBg] = useState(0)
 
   useEffect(() => {
@@ -106,7 +103,7 @@ export default function ComingSoonPage() {
             transition={{ duration: 1.5, delay: 2 }}
             className="text-xl md:text-2xl text-white/70 font-extralight tracking-[0.3em] uppercase"
           >
-            Coming Soon
+            Early Preview
           </motion.p>
         </motion.div>
 
@@ -117,68 +114,7 @@ export default function ComingSoonPage() {
           transition={{ duration: 1.5, delay: 2.5 }}
           className="mt-20"
         >
-          {!showForm ? (
-            <motion.button
-              onClick={() => setShowForm(true)}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="relative group"
-            >
-              <div className="absolute inset-0 bg-white/10 backdrop-blur-sm rounded-full" />
-              <div className="relative px-12 py-4 text-white font-light tracking-wider uppercase text-sm">
-                Be the First
-              </div>
-              <motion.div
-                className="absolute inset-0 rounded-full border border-white/30"
-                animate={{ scale: [1, 1.1, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
-              />
-            </motion.button>
-          ) : (
-            <AnimatePresence mode="wait">
-              {!subscribed ? (
-                <motion.form
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  onSubmit={(e) => {
-                    e.preventDefault()
-                    setSubscribed(true)
-                    setTimeout(() => {
-                      setShowForm(false)
-                      setSubscribed(false)
-                      setEmail('')
-                    }, 3000)
-                  }}
-                  className="flex flex-col sm:flex-row gap-3"
-                >
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="your@email.com"
-                    className="px-8 py-4 bg-white/5 backdrop-blur-md text-white placeholder-white/40 border border-white/20 rounded-full focus:outline-none focus:bg-white/10 focus:border-white/40 transition-all text-center font-light"
-                    required
-                    autoFocus
-                  />
-                  <button
-                    type="submit"
-                    className="px-8 py-4 bg-white/10 backdrop-blur-md text-white border border-white/30 rounded-full hover:bg-white/20 transition-all font-light tracking-wider uppercase text-sm"
-                  >
-                    Notify Me
-                  </button>
-                </motion.form>
-              ) : (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="px-12 py-4 text-white/90 font-light tracking-wider text-center"
-                >
-                  Welcome to the Journey
-                </motion.div>
-              )}
-            </AnimatePresence>
-          )}
+          <Link href="/today" className="inline-block px-12 py-4 rounded-full bg-white/10 backdrop-blur-md border border-white/30 text-white font-light tracking-wider uppercase text-sm">Explore the preview</Link>
         </motion.div>
 
         {/* Instagram - bottom left, very subtle */}
@@ -206,7 +142,7 @@ export default function ComingSoonPage() {
             href="/admin/login"
             className="px-6 py-2 bg-white/10 backdrop-blur-sm text-white/90 hover:text-white hover:bg-white/20 transition-all rounded-full border border-white/20 font-light tracking-wider text-sm"
           >
-            Login
+            Owner studio
           </Link>
         </motion.div>
       </div>

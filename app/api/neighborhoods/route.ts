@@ -16,30 +16,7 @@ export async function GET() {
   }
 }
 
-// POST create new neighborhood
-export async function POST(request: Request) {
-  try {
-    const body = await request.json()
 
-    // In production, this would save to Supabase
-    // For now, we'll return success with the data
-    const newNeighborhood = {
-      id: body.id || `neighborhood-${Date.now()}`,
-      ...body,
-      rating: body.rating || 0,
-      reviews: body.reviews || 0,
-      featured: body.featured || false
-    }
-
-    return NextResponse.json({
-      success: true,
-      data: newNeighborhood,
-      message: 'Neighborhood created successfully (in-memory only - connect Supabase to persist)'
-    })
-  } catch (error) {
-    return NextResponse.json({
-      success: false,
-      error: 'Failed to create neighborhood'
-    }, { status: 500 })
-  }
-}
+// Legacy editor is read-only until real authentication and persistence are ready.
+const unavailable = () => NextResponse.json({success:false,error:'Editing is unavailable in this preview.'},{status:503})
+export async function POST(){return unavailable()}

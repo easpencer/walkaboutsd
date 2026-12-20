@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "walkabouts": [
+    {
+      "id": "coronado-quiet-parks",
+      "title": "The quiet side of Coronado",
+      "neighborhood": "Coronado",
+      "sourceArticle": "https://hiddensandiego.com/things-to-do/places/neighborhood-walk-coronado",
+      "sourceAuthor": "Danielle Berkley",
+      "state": "route-draft",
+      "originalTrackRecovered": false,
+      "ownerApproved": false,
+      "routeVerified": false,
+      "stopIds": [
+        "star-park",
+        "mathewson-park",
+        "vetter-park"
+      ],
+      "shortStopIds": [
+        "star-park",
+        "mathewson-park"
+      ],
+      "note": "New proposed sequence of public places named in Danielle's original article. Not her recorded route. No travel time or distance has been verified."
+    }
+  ],
+  "stops": [
+    {
+      "id": "star-park",
+      "title": "Star Park",
+      "address": "Star Park Circle, Coronado, CA 92118",
+      "latitude": 32.684063,
+      "longitude": -117.18094,
+      "precision": "park-centroid",
+      "locationSource": "https://maps.me/catalog/recreation/leisure-park/country-united-states-of-america/city-coronado-150968591/",
+      "placeSource": "https://www.coronado.ca.us/Facilities/Facility/Details/Star-Park-26",
+      "storySource": "https://hiddensandiego.com/things-to-do/places/neighborhood-walk-coronado",
+      "access": "public-place-confirmed",
+      "prompt": "Pause at the park and look at the surrounding streetscape.",
+      "media": []
+    },
+    {
+      "id": "mathewson-park",
+      "title": "Mathewson Park",
+      "address": "705 Adella Avenue, Coronado, CA 92118",
+      "latitude": 32.68733,
+      "longitude": -117.172676,
+      "precision": "park-centroid",
+      "locationSource": "https://maps.me/catalog/recreation/leisure-park/country-united-states-of-america/city-coronado-150968591/",
+      "placeSource": "https://www.coronado.ca.us/Facilities/Facility/Details/Mathewson-Park-21",
+      "storySource": "https://hiddensandiego.com/things-to-do/places/neighborhood-walk-coronado",
+      "access": "public-place-confirmed",
+      "prompt": "Notice the neighborhood architecture along Adella Avenue.",
+      "media": []
+    },
+    {
+      "id": "vetter-park",
+      "title": "Vetter Park",
+      "address": "1612 Cajon Place, Coronado, CA 92118",
+      "latitude": 32.684643,
+      "longitude": -117.17025,
+      "precision": "park-centroid",
+      "locationSource": "https://maps.me/catalog/recreation/leisure-park/country-united-states-of-america/city-coronado-150968591/",
+      "placeSource": "https://www.coronado.ca.us/facilities/facility/details/Vetter-Park-28",
+      "storySource": "https://hiddensandiego.com/things-to-do/places/neighborhood-walk-coronado",
+      "access": "public-place-confirmed",
+      "prompt": "Take a moment in this small neighborhood park.",
+      "media": []
+    }
+  ],
+  "unresolved": [
+    {
+      "storyId": "point-loma",
+      "sourceArticle": "https://hiddensandiego.com/things-to-do/places/neighborhood-walk-point-loma",
+      "mentions": [
+        "Voltaire Street",
+        "Byron Street",
+        "Dickens Street",
+        "Tennyson Street",
+        "Zola Street",
+        "Kellogg Beach"
+      ],
+      "note": "Street-level references, not exact photo locations or route; resolve public intersections and verify pedestrian access. Unnamed passages remain unlocated."
+    },
+    {
+      "storyId": "oceanside",
+      "sourceArticle": "https://hiddensandiego.com/things-to-do/places/oceanside-neighborhood-walk",
+      "mentions": [
+        "Las Vegas Drive",
+        "Mint Place",
+        "Sahara Place",
+        "Tropicana Drive",
+        "Flamingo Drive",
+        "Oceanside Pier"
+      ],
+      "note": "Casino-street and coastal clusters require separate routes; do not join them by a guessed walk."
+    }
+  ]
+}

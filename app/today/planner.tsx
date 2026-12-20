@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Logo } from '@/components/Logo'
 import events from '@/data/walkabout-events.json'
 import stories from '@/data/walkabout-stories.json'
+import Walkabouts from './walkabouts'
 import { findEvents } from '../../lib/walkabout/events.mjs'
 
 const durations=[30,60,180,480]
@@ -57,6 +58,7 @@ export default function TodayPlanner(){
         <div className="mt-5 grid gap-4 sm:grid-cols-2">{results.map((e:any)=><article key={e.id} className="rounded-2xl border border-[#192b30]/15 bg-white p-6"><p className="text-xs uppercase tracking-wider text-[#536b68]">{clock(e.suggestedStart)}–{clock(e.suggestedEnd)} · {e.costCents===0?'Free admission':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(e.costCents/100)}</p><h3 className="mt-3 font-serif text-2xl">{e.title}</h3><p className="mt-2 text-sm">{e.venue}</p><p className="mt-3 text-sm leading-relaxed text-[#536b68]">{e.note}</p><a className="mt-4 inline-block text-sm font-medium underline underline-offset-4" href={e.sourceUrl} target="_blank" rel="noreferrer">Organizer calendar ↗</a><p className="mt-3 text-xs text-[#536b68]">Checked {e.checkedOn}</p></article>)}</div>
         {!results.length&&<a href="https://balboapark.org/events/" className="mt-4 inline-block underline" target="_blank" rel="noreferrer">Browse the organizer's latest calendar ↗</a>}</>}
       </section>
+      <Walkabouts />
       <section aria-labelledby="from-danielle" className="pb-12">
         <div className="flex flex-wrap items-baseline justify-between gap-3"><h2 id="from-danielle" className="font-serif text-3xl sm:text-4xl">Through Danielle’s eyes</h2><span className="text-xs uppercase tracking-[0.18em] text-[#536b68]">From the archive</span></div>
         <div className="mt-5 grid gap-4 sm:grid-cols-3">{stories.map((story,i)=><article key={story.id} className="overflow-hidden rounded-2xl border border-[#192b30]/15 bg-white">

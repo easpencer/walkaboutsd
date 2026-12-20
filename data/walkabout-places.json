@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "walkabouts": [
     {
       "id": "coronado-quiet-parks",
@@ -21,6 +21,73 @@
         "mathewson-park"
       ],
       "note": "New proposed sequence of public places named in Danielle's original article. Not her recorded route. No travel time or distance has been verified."
+    },
+    {
+      "id": "coronado-library-parks",
+      "title": "Books and quiet parks",
+      "neighborhood": "Coronado",
+      "sourceArticle": "https://hiddensandiego.com/things-to-do/places/neighborhood-walk-coronado",
+      "sourceAuthor": "Danielle Berkley",
+      "state": "route-draft",
+      "originalTrackRecovered": false,
+      "ownerApproved": false,
+      "routeVerified": false,
+      "stopIds": [
+        "coronado-library",
+        "star-park",
+        "mathewson-park",
+        "vetter-park"
+      ],
+      "shortStopIds": [
+        "coronado-library",
+        "star-park"
+      ],
+      "note": "An independently proposed sequence connecting the library and parks named in the article. Verify pedestrian legs and library access."
+    },
+    {
+      "id": "point-loma-literary",
+      "title": "The literary streets of Point Loma",
+      "neighborhood": "Point Loma",
+      "sourceArticle": "https://hiddensandiego.com/things-to-do/places/neighborhood-walk-point-loma",
+      "sourceAuthor": "Danielle Berkley",
+      "state": "route-draft",
+      "originalTrackRecovered": false,
+      "ownerApproved": false,
+      "routeVerified": false,
+      "stopIds": [
+        "willow-byron",
+        "willow-dickens",
+        "willow-tennyson",
+        "willow-udall",
+        "willow-voltaire",
+        "willow-zola"
+      ],
+      "shortStopIds": [
+        "willow-byron",
+        "willow-dickens"
+      ],
+      "note": "Danielle names these streets; Willow Street intersections are proposed observation points, not her photo locations. Address-level evidence only. Geocode each intersection and check crossings before walking."
+    },
+    {
+      "id": "oceanside-lost-vegas",
+      "title": "Little Lost Vegas",
+      "neighborhood": "Oceanside",
+      "sourceArticle": "https://hiddensandiego.com/things-to-do/places/oceanside-neighborhood-walk",
+      "sourceAuthor": "Danielle Berkley",
+      "state": "route-draft",
+      "originalTrackRecovered": false,
+      "ownerApproved": false,
+      "routeVerified": false,
+      "stopIds": [
+        "hacienda-flamingo",
+        "hacienda-riviera",
+        "hacienda-tropicana"
+      ],
+      "shortStopIds": [
+        "hacienda-flamingo",
+        "hacienda-riviera"
+      ],
+      "note": "Three street-name discoveries from the article, clustered at proposed public intersections. Exact coordinates, sidewalks, order and original media are unverified. The coastal pier is a separate cluster."
     }
   ],
   "stops": [
@@ -65,6 +132,170 @@
       "access": "public-place-confirmed",
       "prompt": "Take a moment in this small neighborhood park.",
       "media": []
+    },
+    {
+      "id": "coronado-library",
+      "title": "Coronado Public Library",
+      "address": "640 Orange Avenue, Coronado, CA 92118",
+      "latitude": 32.69115,
+      "longitude": -117.17755,
+      "precision": "building-centroid",
+      "locationSource": "https://mapcarta.com/23025034",
+      "placeSource": "https://www.coronadolibrary.org/157/About-the-Library",
+      "storySource": "https://hiddensandiego.com/things-to-do/places/neighborhood-walk-coronado",
+      "access": "public-place-confirmed",
+      "prompt": "Discover the library and the character of Orange Avenue; check opening hours before entering.",
+      "media": []
+    },
+    {
+      "id": "willow-byron",
+      "title": "Byron Street at Willow",
+      "address": "Byron Street & Willow Street, San Diego, CA",
+      "precision": "intersection-address",
+      "latitude": null,
+      "longitude": null,
+      "locationSource": "https://california-streets.openalfa.com/streets/willow-street-roseville-ca-92106",
+      "placeSource": "https://california-streets.openalfa.com/streets/willow-street-roseville-ca-92106",
+      "storySource": "https://hiddensandiego.com/things-to-do/places/neighborhood-walk-point-loma",
+      "access": "needs-pedestrian-review",
+      "prompt": "Find the literary name on the street sign. Observe from the public sidewalk.",
+      "media": [],
+      "relation": "proposed observation point for named street"
+    },
+    {
+      "id": "willow-dickens",
+      "title": "Dickens Street at Willow",
+      "address": "Dickens Street & Willow Street, San Diego, CA",
+      "precision": "intersection-address",
+      "latitude": null,
+      "longitude": null,
+      "locationSource": "https://california-streets.openalfa.com/streets/willow-street-roseville-ca-92106",
+      "placeSource": "https://california-streets.openalfa.com/streets/willow-street-roseville-ca-92106",
+      "storySource": "https://hiddensandiego.com/things-to-do/places/neighborhood-walk-point-loma",
+      "access": "needs-pedestrian-review",
+      "prompt": "Compare the streetscape with Byron Street.",
+      "media": [],
+      "relation": "proposed observation point for named street"
+    },
+    {
+      "id": "willow-tennyson",
+      "title": "Tennyson Street at Willow",
+      "address": "Tennyson Street & Willow Street, San Diego, CA",
+      "precision": "intersection-address",
+      "latitude": null,
+      "longitude": null,
+      "locationSource": "https://california-streets.openalfa.com/streets/willow-street-roseville-ca-92106",
+      "placeSource": "https://california-streets.openalfa.com/streets/willow-street-roseville-ca-92106",
+      "storySource": "https://hiddensandiego.com/things-to-do/places/neighborhood-walk-point-loma",
+      "access": "needs-pedestrian-review",
+      "prompt": "Look for another author’s name; notice architectural changes.",
+      "media": [],
+      "relation": "proposed observation point for named street"
+    },
+    {
+      "id": "willow-udall",
+      "title": "Udall Street at Willow",
+      "address": "Udall Street & Willow Street, San Diego, CA",
+      "precision": "intersection-address",
+      "latitude": null,
+      "longitude": null,
+      "locationSource": "https://california-streets.openalfa.com/streets/willow-street-roseville-ca-92106",
+      "placeSource": "https://california-streets.openalfa.com/streets/willow-street-roseville-ca-92106",
+      "storySource": "https://hiddensandiego.com/things-to-do/places/neighborhood-walk-point-loma",
+      "access": "needs-pedestrian-review",
+      "prompt": "Notice the street names and the small details of the neighborhood.",
+      "media": [],
+      "relation": "proposed observation point for named street"
+    },
+    {
+      "id": "willow-voltaire",
+      "title": "Voltaire Street at Willow",
+      "address": "Voltaire Street & Willow Street, San Diego, CA",
+      "precision": "intersection-address",
+      "latitude": null,
+      "longitude": null,
+      "locationSource": "https://california-streets.openalfa.com/streets/willow-street-roseville-ca-92106",
+      "placeSource": "https://california-streets.openalfa.com/streets/willow-street-roseville-ca-92106",
+      "storySource": "https://hiddensandiego.com/things-to-do/places/neighborhood-walk-point-loma",
+      "access": "needs-pedestrian-review",
+      "prompt": "Look for Voltaire’s name on the public street sign.",
+      "media": [],
+      "relation": "proposed observation point for named street"
+    },
+    {
+      "id": "willow-zola",
+      "title": "Zola Street at Willow",
+      "address": "Zola Street & Willow Street, San Diego, CA",
+      "precision": "intersection-address",
+      "latitude": null,
+      "longitude": null,
+      "locationSource": "https://california-streets.openalfa.com/streets/willow-street-roseville-ca-92106",
+      "placeSource": "https://california-streets.openalfa.com/streets/willow-street-roseville-ca-92106",
+      "storySource": "https://hiddensandiego.com/things-to-do/places/neighborhood-walk-point-loma",
+      "access": "needs-pedestrian-review",
+      "prompt": "Discover the literary theme continuing along the peninsula.",
+      "media": [],
+      "relation": "proposed observation point for named street"
+    },
+    {
+      "id": "hacienda-flamingo",
+      "title": "Flamingo Drive at Hacienda",
+      "address": "Flamingo Drive & Hacienda Drive, Oceanside, CA",
+      "precision": "intersection-address",
+      "latitude": null,
+      "longitude": null,
+      "locationSource": "https://callejero-california.openalfa.com/calles/hacienda-drive-oceanside-city-ca-92054",
+      "placeSource": "https://callejero-california.openalfa.com/calles/hacienda-drive-oceanside-city-ca-92054",
+      "storySource": "https://hiddensandiego.com/things-to-do/places/oceanside-neighborhood-walk",
+      "access": "needs-pedestrian-review",
+      "prompt": "Find a street name connected to Las Vegas history.",
+      "media": [],
+      "relation": "proposed observation point for named street"
+    },
+    {
+      "id": "hacienda-riviera",
+      "title": "Riviera Drive at Hacienda",
+      "address": "Riviera Drive & Hacienda Drive, Oceanside, CA",
+      "precision": "intersection-address",
+      "latitude": null,
+      "longitude": null,
+      "locationSource": "https://callejero-california.openalfa.com/calles/hacienda-drive-oceanside-city-ca-92054",
+      "placeSource": "https://callejero-california.openalfa.com/calles/hacienda-drive-oceanside-city-ca-92054",
+      "storySource": "https://hiddensandiego.com/things-to-do/places/oceanside-neighborhood-walk",
+      "access": "needs-pedestrian-review",
+      "prompt": "Look at the name on the street sign, not at private properties.",
+      "media": [],
+      "relation": "proposed observation point for named street"
+    },
+    {
+      "id": "hacienda-tropicana",
+      "title": "Tropicana Drive at Hacienda",
+      "address": "Tropicana Drive & Hacienda Drive, Oceanside, CA",
+      "precision": "intersection-address",
+      "latitude": null,
+      "longitude": null,
+      "locationSource": "https://callejero-california.openalfa.com/calles/hacienda-drive-oceanside-city-ca-92054",
+      "placeSource": "https://callejero-california.openalfa.com/calles/hacienda-drive-oceanside-city-ca-92054",
+      "storySource": "https://hiddensandiego.com/things-to-do/places/oceanside-neighborhood-walk",
+      "access": "needs-pedestrian-review",
+      "prompt": "Notice another casino-era name in the neighborhood.",
+      "media": [],
+      "relation": "proposed observation point for named street"
+    },
+    {
+      "id": "la-playa-south",
+      "title": "La Playa shoreline access",
+      "address": "Nichols Street & San Antonio Avenue, San Diego, CA",
+      "latitude": 32.711055624861,
+      "longitude": -117.23690971478,
+      "precision": "trail-access-approximate",
+      "locationSource": "https://californiacoastaltrail.org/info-point/la-playa-south/",
+      "placeSource": "https://californiacoastaltrail.org/info-point/la-playa-south/",
+      "storySource": "https://hiddensandiego.com/things-to-do/places/neighborhood-walk-point-loma",
+      "access": "needs-pedestrian-review",
+      "prompt": "An independently located shoreline access candidate near the Kellogg Beach area. Check signage and avoid restricted areas.",
+      "media": [],
+      "relation": "related contextual discovery, not a documented author stop"
     }
   ],
   "unresolved": [
@@ -99,6 +330,16 @@
         "source": "https://www.sandiegoreader.com/news/2015/jun/02/stringers-oceanside-street-names-las-vegas/?amp=&page=all",
         "note": "Independent corroboration; not exact stops from Danielle's article."
       }
+    },
+    {
+      "storyId": "oceanside-coast",
+      "sourceArticle": "https://hiddensandiego.com/things-to-do/places/oceanside-neighborhood-walk",
+      "mentions": [
+        "Oceanside Pier",
+        "street art",
+        "murals"
+      ],
+      "note": "Separate coastal cluster; locate the precise mural and public pier entrance, not a midpoint offshore."
     }
   ]
 }

@@ -40,6 +40,7 @@ export default function TodayPlanner(){
         <h1 className="mt-4 max-w-3xl font-serif text-5xl leading-[1.04] sm:text-7xl">What shall we do today?</h1>
         <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#536b68]">A little curiosity changes everything. Discover a neighborhood, find something happening, or make time for a new adventure.</p>
       </section>
+      <Walkabouts />
       <form onSubmit={submit} aria-label="Find an outing" className="rounded-3xl border border-[#192b30]/15 bg-white/70 p-5 sm:p-8">
         <div className="mb-5 flex items-center justify-between gap-3"><h2 className="font-serif text-2xl">Make a plan</h2><button type="button" onClick={tomorrow} className="rounded-full border border-[#192b30]/20 px-4 py-2 text-sm">Tomorrow</button></div>
         <div className="grid gap-5 sm:grid-cols-2">
@@ -58,7 +59,6 @@ export default function TodayPlanner(){
         <div className="mt-5 grid gap-4 sm:grid-cols-2">{results.map((e:any)=><article key={e.id} className="rounded-2xl border border-[#192b30]/15 bg-white p-6"><p className="text-xs uppercase tracking-wider text-[#536b68]">{clock(e.suggestedStart)}–{clock(e.suggestedEnd)} · {e.costCents===0?'Free admission':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(e.costCents/100)}</p><h3 className="mt-3 font-serif text-2xl">{e.title}</h3><p className="mt-2 text-sm">{e.venue}</p><p className="mt-3 text-sm leading-relaxed text-[#536b68]">{e.note}</p><a className="mt-4 inline-block text-sm font-medium underline underline-offset-4" href={e.sourceUrl} target="_blank" rel="noreferrer">Organizer calendar ↗</a><p className="mt-3 text-xs text-[#536b68]">Checked {e.checkedOn}</p></article>)}</div>
         {!results.length&&<a href="https://balboapark.org/events/" className="mt-4 inline-block underline" target="_blank" rel="noreferrer">Browse the organizer's latest calendar ↗</a>}</>}
       </section>
-      <Walkabouts />
       <section aria-labelledby="from-danielle" className="pb-12">
         <div className="flex flex-wrap items-baseline justify-between gap-3"><h2 id="from-danielle" className="font-serif text-3xl sm:text-4xl">Through Danielle’s eyes</h2><span className="text-xs uppercase tracking-[0.18em] text-[#536b68]">From the archive</span></div>
         <div className="mt-5 grid gap-4 sm:grid-cols-3">{stories.map((story,i)=><article key={story.id} className="overflow-hidden rounded-2xl border border-[#192b30]/15 bg-white">

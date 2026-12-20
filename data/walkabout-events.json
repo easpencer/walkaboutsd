@@ -1,0 +1,84 @@
+[
+  {
+    "id": "art-mart-20261220",
+    "title": "Art Mart",
+    "venue": "Park Boulevard and Presidents Way Lawn",
+    "date": "2026-12-20",
+    "start": 600,
+    "end": 1020,
+    "visitMinutes": 30,
+    "fixedStart": false,
+    "costCents": 0,
+    "themes": [
+      "art",
+      "local"
+    ],
+    "state": "published",
+    "checkedOn": "2026-12-19",
+    "validThrough": "2026-12-20",
+    "sourceUrl": "https://balboapark.org/events/list/page/8/?tribe-bar-date=2026-12-01",
+    "note": "Browse works by local artists. Optional purchases not included."
+  },
+  {
+    "id": "organ-concert-20261220",
+    "title": "Sunday organ concert",
+    "venue": "Spreckels Organ Pavilion",
+    "date": "2026-12-20",
+    "start": 840,
+    "end": 900,
+    "visitMinutes": 60,
+    "fixedStart": true,
+    "costCents": 0,
+    "themes": [
+      "music",
+      "culture"
+    ],
+    "state": "published",
+    "checkedOn": "2026-12-19",
+    "validThrough": "2026-12-20",
+    "sourceUrl": "https://balboapark.org/events/list/page/8/?tribe-bar-date=2026-12-01",
+    "note": "A scheduled open-air concert. Allow time to arrive before the performance."
+  },
+  {
+    "id": "botanical-wonderland-20261220",
+    "title": "Botanical Wonderland",
+    "venue": "Botanical Building, 1550 El Prado",
+    "date": "2026-12-20",
+    "start": 1050,
+    "end": 1230,
+    "visitMinutes": 30,
+    "fixedStart": false,
+    "costCents": 0,
+    "themes": [
+      "nature",
+      "culture",
+      "music"
+    ],
+    "state": "published",
+    "checkedOn": "2026-12-19",
+    "validThrough": "2026-12-20",
+    "sourceUrl": "https://balboapark.org/events/list/page/3/",
+    "note": "Seasonal evening festivities. Optional food and purchases not included."
+  },
+  {
+    "id": "tianguis-20261220",
+    "title": "Tianguis de la Raza",
+    "venue": "Centro Cultural de la Raza, 2004 Park Blvd",
+    "date": "2026-12-20",
+    "start": 480,
+    "end": 1140,
+    "visitMinutes": 30,
+    "fixedStart": false,
+    "costCents": 0,
+    "themes": [
+      "art",
+      "local",
+      "culture"
+    ],
+    "state": "published",
+    "checkedOn": "2026-12-19",
+    "validThrough": "2026-12-20",
+    "sourceUrl": "https://balboapark.org/events/list/page/8/?tribe-bar-date=2026-12-01",
+    "note": "Explore an artisan market. Optional purchases not included."
+  }
+]

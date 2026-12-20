@@ -53,12 +53,6 @@ let heroContent = [
   }
 ]
 
-// Check if user is authenticated from request headers
-function isAuthenticated(request: Request) {
-  const cookie = request.headers.get('cookie')
-  return cookie?.includes('adminAuth=true') || false
-}
-
 export async function GET() {
   try {
     return NextResponse.json({
@@ -73,106 +67,9 @@ export async function GET() {
   }
 }
 
-export async function POST(request: Request) {
-  if (!isAuthenticated(request)) {
-    return NextResponse.json(
-      { success: false, error: 'Unauthorized' },
-      { status: 401 }
-    )
-  }
 
-  try {
-    const body = await request.json()
-    const newSlide = {
-      ...body,
-      id: body.id || `slide-${Date.now()}`
-    }
-
-    heroContent.push(newSlide)
-
-    return NextResponse.json({
-      success: true,
-      data: newSlide
-    })
-  } catch (error) {
-    return NextResponse.json(
-      { success: false, error: 'Failed to create hero slide' },
-      { status: 500 }
-    )
-  }
-}
-
-export async function PUT(request: Request) {
-  if (!isAuthenticated(request)) {
-    return NextResponse.json(
-      { success: false, error: 'Unauthorized' },
-      { status: 401 }
-    )
-  }
-
-  try {
-    const body = await request.json()
-    const { id, ...updates } = body
-
-    const index = heroContent.findIndex(slide => slide.id === id)
-    if (index === -1) {
-      return NextResponse.json(
-        { success: false, error: 'Slide not found' },
-        { status: 404 }
-      )
-    }
-
-    heroContent[index] = { ...heroContent[index], ...updates }
-
-    return NextResponse.json({
-      success: true,
-      data: heroContent[index]
-    })
-  } catch (error) {
-    return NextResponse.json(
-      { success: false, error: 'Failed to update hero slide' },
-      { status: 500 }
-    )
-  }
-}
-
-export async function DELETE(request: Request) {
-  if (!isAuthenticated(request)) {
-    return NextResponse.json(
-      { success: false, error: 'Unauthorized' },
-      { status: 401 }
-    )
-  }
-
-  try {
-    const { searchParams } = new URL(request.url)
-    const id = searchParams.get('id')
-
-    if (!id) {
-      return NextResponse.json(
-        { success: false, error: 'Slide ID required' },
-        { status: 400 }
-      )
-    }
-
-    const index = heroContent.findIndex(slide => slide.id === id)
-    if (index === -1) {
-      return NextResponse.json(
-        { success: false, error: 'Slide not found' },
-        { status: 404 }
-      )
-    }
-
-    heroContent.splice(index, 1)
-
-    return NextResponse.json({
-      success: true,
-      message: 'Slide deleted successfully'
-    })
-  } catch (error) {
-    return NextResponse.json(
-      { success: false, error: 'Failed to delete hero slide' },
-      { status: 500 }
-    )
-  }
-}
+// Legacy editor is read-only until real authentication and persistence are ready.
+const unavailable = () => NextResponse.json({success:false,error:'Editing is unavailable in this preview.'},{status:503})
+export async function POST(){return unavailable()}
+export async function PUT(){return unavailable()}
+export async function DELETE(){return unavailable()}

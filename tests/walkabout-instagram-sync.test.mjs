@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {syncInstagram,captionCandidates} from '../lib/walkabout/instagram-sync.mjs';
+const post={id:'123',caption:'A day in #PointLoma',media_type:'IMAGE',permalink:'https://www.instagram.com/p/AbC/',media_url:'https://example.invalid/media.jpg'};
+const res=body=>({ok:true,json:async()=>body});
+const vocabulary=[{id:'point-loma',label:'Point Loma',aliases:['Point Loma','pointloma']}];
+const config={token:'test-token',version:'v99.0',vocabulary};
+test('owner check, paginated posts, deduplication, carousel children and candidate evidence',async()=>{
+ const requests=[];const result=await syncInstagram({...config,fetcher:async(url,opts)=>{requests.push(url);assert.equal(opts.headers.Authorization,'Bearer test-token');assert.equal(opts.redirect,'error');assert.ok(url.startsWith('https://graph.instagram.com/'));assert.ok(!url.includes('test-token'));if(url.includes('/me?'))return res({username:'walkaboutsd',user_id:'555'});if(url.includes('/124/children?'))return res({data:[{id:'125',media_type:'VIDEO'}]});if(url.includes('after=next'))return res({data:[post,{...post,id:'124',media_type:'CAROUSEL_ALBUM'}]});return res({data:[post],paging:{next:'https://untrusted.invalid/',cursors:{after:'next'}}})}});
+ assert.equal(result.drafts.length,2);assert.equal(result.drafts[0].locationCandidates[0].placeId,'point-loma');assert.equal(result.drafts[0].state,'draft');assert.equal(result.drafts[0].rightsConfirmed,false);assert.equal(result.drafts[0].place,null);assert.equal(result.drafts[1].source.media[0].type,'VIDEO');assert.equal(requests.length,4);
+});
+test('wrong account never reads media',async()=>{let calls=0;await assert.rejects(syncInstagram({...config,fetcher:async()=>{calls++;return res({username:'other',user_id:'555'})}}),/expected owner/);assert.equal(calls,1)});
+test('repeated cursors and partial snapshots fail closed',async()=>{await assert.rejects(syncInstagram({...config,fetcher:async(url)=>url.includes('/me?')?res({username:'walkaboutsd',user_id:'555'}):res({data:[post],paging:{next:'next',cursors:{after:'same'}}})}),/pagination/);await assert.rejects(syncInstagram({...config,maxPages:1,fetcher:async(url)=>url.includes('/me?')?res({username:'walkaboutsd',user_id:'555'}):res({data:[post],paging:{next:'next',cursors:{after:'same'}}})}),/limit/)});
+test('mentions are not coordinates; no partial word matching',()=>{assert.equal(captionCandidates('Near #pointloma!',vocabulary).length,1);assert.equal(captionCandidates('pointlomaville',vocabulary).length,0);assert.equal(captionCandidates('Point Loma',vocabulary)[0].state,'needs-owner-review')});

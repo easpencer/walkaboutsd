@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { findEvents } from '../lib/walkabout/events.mjs';
+const date='2026-12-20';
+const event={id:'a',date,start:840,end:900,visitMinutes:60,fixedStart:true,costCents:0,themes:['music'],state:'published',checkedOn:'2026-12-19',validThrough:date,sourceUrl:'https://example.invalid/event'};
+const request={date,startMinute:780,durationMinutes:120,theme:'music',budgetCents:0,asOf:'2026-12-19'};
+test('fixed event fits entire time window',()=>assert.equal(findEvents([event],request)[0].suggestedStart,840));
+test('no late arrival or truncated concert',()=>{assert.equal(findEvents([event],{...request,startMinute:850}).length,0);assert.equal(findEvents([event],{...request,durationMinutes:90}).length,0)});
+test('expired, cancelled, draft, future-checked and missing-price events excluded',()=>{for(const patch of [{validThrough:'2026-12-19'},{cancelled:true},{state:'draft'},{checkedOn:'2026-12-20'},{costCents:null}])assert.equal(findEvents([{...event,...patch}],request).length,0)});
+test('no historical results, over-budget or wrong theme',()=>{assert.equal(findEvents([event],{...request,asOf:'2026-12-21'}).length,0);assert.equal(findEvents([{...event,costCents:100}],request).length,0);assert.equal(findEvents([event],{...request,theme:'art'}).length,0)});
+test('flexible event fits selected visit',()=>{const result=findEvents([{...event,fixedStart:false,visitMinutes:20}],{...request,startMinute:850});assert.equal(result[0].suggestedEnd,870)});

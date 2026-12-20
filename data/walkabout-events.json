@@ -16,7 +16,7 @@
     "state": "published",
     "checkedOn": "2026-12-19",
     "validThrough": "2026-12-20",
-    "sourceUrl": "https://balboapark.org/events/list/page/8/?tribe-bar-date=2026-12-01",
+    "sourceUrl": "https://balboapark.org/event/art-mart/2026-12-20/",
     "note": "Browse works by local artists. Optional purchases not included."
   },
   {
@@ -36,7 +36,7 @@
     "state": "published",
     "checkedOn": "2026-12-19",
     "validThrough": "2026-12-20",
-    "sourceUrl": "https://balboapark.org/events/list/page/8/?tribe-bar-date=2026-12-01",
+    "sourceUrl": "https://balboapark.org/events/month/2026-12/",
     "note": "A scheduled open-air concert. Allow time to arrive before the performance."
   },
   {
@@ -57,7 +57,7 @@
     "state": "published",
     "checkedOn": "2026-12-19",
     "validThrough": "2026-12-20",
-    "sourceUrl": "https://balboapark.org/events/list/page/3/",
+    "sourceUrl": "https://balboapark.org/events/month/2026-12/",
     "note": "Seasonal evening festivities. Optional food and purchases not included."
   },
   {
@@ -78,7 +78,27 @@
     "state": "published",
     "checkedOn": "2026-12-19",
     "validThrough": "2026-12-20",
-    "sourceUrl": "https://balboapark.org/events/list/page/8/?tribe-bar-date=2026-12-01",
+    "sourceUrl": "https://balboapark.org/events/month/2026-12/",
     "note": "Explore an artisan market. Optional purchases not included."
+  },
+  {
+    "id": "tango-20261221",
+    "title": "Argentine Tango Class",
+    "venue": "Centro Cultural de la Raza, 2004 Park Blvd",
+    "date": "2026-12-21",
+    "start": 1170,
+    "end": 1260,
+    "visitMinutes": 90,
+    "fixedStart": true,
+    "costCents": 2000,
+    "themes": [
+      "culture",
+      "music"
+    ],
+    "state": "published",
+    "checkedOn": "2026-12-19",
+    "validThrough": "2026-12-21",
+    "sourceUrl": "https://balboapark.org/events/list/page/3/",
+    "note": "All levels welcome; check the organizer for participation details."
   }
 ]

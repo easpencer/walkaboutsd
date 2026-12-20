@@ -1,0 +1,44 @@
+[
+  {
+    "id": "point-loma",
+    "neighborhood": "Point Loma",
+    "title": "A neighborhood of literary streets",
+    "description": "Explore the peninsula through its unusual street names, architecture and overlooked pedestrian details.",
+    "author": "Danielle Berkley",
+    "publisher": "Hidden San Diego",
+    "url": "https://hiddensandiego.com/things-to-do/places/neighborhood-walk-point-loma",
+    "themes": [
+      "architecture",
+      "history"
+    ],
+    "kind": "published-article-link"
+  },
+  {
+    "id": "coronado",
+    "neighborhood": "Coronado",
+    "title": "Beyond the beach",
+    "description": "A different perspective on Coronado: quiet parks, residential architecture and the details you notice on foot.",
+    "author": "Danielle Berkley",
+    "publisher": "Hidden San Diego",
+    "url": "https://hiddensandiego.com/things-to-do/places/neighborhood-walk-coronado",
+    "themes": [
+      "architecture",
+      "nature"
+    ],
+    "kind": "published-article-link"
+  },
+  {
+    "id": "oceanside",
+    "neighborhood": "Oceanside",
+    "title": "The creative side of Oceanside",
+    "description": "Discover the city's independent spirit, public art and unexpected local history.",
+    "author": "Danielle Berkley",
+    "publisher": "Hidden San Diego",
+    "url": "https://hiddensandiego.com/things-to-do/places/oceanside-neighborhood-walk",
+    "themes": [
+      "art",
+      "history"
+    ],
+    "kind": "published-article-link"
+  }
+]

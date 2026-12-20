@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { importInstagramPosts } from '../lib/walkabout/import-instagram.mjs';
+import { composeWalkabout } from '../lib/walkabout/compose.mjs';
+const date='2026-12-19';
+const source={url:'https://example.invalid/fixture',checkedOn:date,validThrough:date};
+const req={date,startMinute:600,durationMinutes:90,budgetCents:1200,startId:'origin',themes:['art'],maxStops:3};
+const place=(id,extra={})=>({id,title:id,state:'published',rightsConfirmed:true,visitMinutes:20,costCents:500,windows:[{date,start:600,end:720}],source,themes:['art'],...extra});
+const leg=(from,to,minutes=10)=>({from,to,minutes,mode:'walk',source});
+test('owner archive generates unpublished, stable drafts and deduplicates',()=>{const p={title:'A walk',media:[{uri:'media/posts/a.jpg',creation_timestamp:1700000000}]};const a=importInstagramPosts([p,p]);assert.equal(a.length,1);assert.equal(a[0].state,'draft');assert.equal(a[0].rightsConfirmed,false);assert.equal(a[0].id,importInstagramPosts({ig_posts:[p]})[0].id);});
+test('rejects unknown archive shape and unsafe paths',()=>{assert.throws(()=>importInstagramPosts({messages:[]}));assert.throws(()=>importInstagramPosts([{media:[{uri:'../private.jpg'}]}]));});
+test('combines two verified stops within duration and budget',()=>{const p=composeWalkabout(req,[place('a'),place('b')],[leg('origin','a'),leg('a','b')]);assert.equal(p.status,'ok');assert.deepEqual(p.stops.map(s=>s.id),['a','b']);assert.equal(p.finishMinute,660);assert.equal(p.costCents,1000);});
+test('excludes unpublished, stale, unlicensed and unknown-price discoveries',()=>{const ds=[place('a',{state:'draft'}),place('b',{source:{...source,validThrough:'2026-12-18'}}),place('c',{rightsConfirmed:false}),place('d',{costCents:null})];assert.equal(composeWalkabout(req,ds,ds.map(d=>leg('origin',d.id))).status,'no-feasible-plan');});
+test('no fabricated travel link or missing opening times',()=>{assert.equal(composeWalkabout(req,[place('a')],[]).status,'no-feasible-plan');assert.equal(composeWalkabout(req,[place('a',{windows:[]})],[leg('origin','a')]).status,'no-feasible-plan');});
+test('waits for a dated opening and respects closing and time budget',()=>{const d=place('a',{windows:[{date,start:640,end:660}]});const p=composeWalkabout(req,[d],[leg('origin','a')]);assert.equal(p.stops[0].startMinute,640);assert.equal(composeWalkabout({...req,durationMinutes:45},[d],[leg('origin','a')]).status,'no-feasible-plan');});
+test('requires verified return leg for a loop',()=>{assert.equal(composeWalkabout({...req,returnToStart:true},[place('a')],[leg('origin','a')]).status,'no-feasible-plan');const p=composeWalkabout({...req,returnToStart:true},[place('a')],[leg('origin','a'),leg('a','origin',15)]);assert.equal(p.finishMinute,645);});
+test('rejects invalid date and duplicate inputs',()=>{assert.throws(()=>composeWalkabout({...req,date:'2026-02-30'},[],[]));assert.throws(()=>composeWalkabout(req,[place('a'),place('a')],[]));});
+test('never exceeds budget and handles exact boundary',()=>{assert.equal(composeWalkabout({...req,budgetCents:499},[place('a')],[leg('origin','a')]).status,'no-feasible-plan');assert.equal(composeWalkabout({...req,budgetCents:500,durationMinutes:30},[place('a')],[leg('origin','a')]).finishMinute,630);});

@@ -85,14 +85,20 @@
       "storyId": "oceanside",
       "sourceArticle": "https://hiddensandiego.com/things-to-do/places/oceanside-neighborhood-walk",
       "mentions": [
-        "Las Vegas Drive",
-        "Mint Place",
-        "Sahara Place",
         "Tropicana Drive",
         "Flamingo Drive",
         "Oceanside Pier"
       ],
-      "note": "Casino-street and coastal clusters require separate routes; do not join them by a guessed walk."
+      "note": "Casino-street and coastal clusters require separate routes; do not join them by a guessed walk.",
+      "additionalResearch": {
+        "mentions": [
+          "Las Vegas Drive",
+          "Mint Place",
+          "Sahara Place"
+        ],
+        "source": "https://www.sandiegoreader.com/news/2015/jun/02/stringers-oceanside-street-names-las-vegas/?amp=&page=all",
+        "note": "Independent corroboration; not exact stops from Danielle's article."
+      }
     }
   ]
 }

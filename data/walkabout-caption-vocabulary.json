@@ -1,0 +1,72 @@
+[
+  {
+    "id": "point-loma",
+    "label": "Point Loma",
+    "aliases": [
+      "Point Loma",
+      "pointloma"
+    ]
+  },
+  {
+    "id": "coronado",
+    "label": "Coronado",
+    "aliases": [
+      "Coronado"
+    ]
+  },
+  {
+    "id": "oceanside",
+    "label": "Oceanside",
+    "aliases": [
+      "Oceanside"
+    ]
+  },
+  {
+    "id": "logan-heights",
+    "label": "Logan Heights",
+    "aliases": [
+      "Logan Heights",
+      "loganheights"
+    ]
+  },
+  {
+    "id": "del-cerro",
+    "label": "Del Cerro",
+    "aliases": [
+      "Del Cerro",
+      "delcerro"
+    ]
+  },
+  {
+    "id": "allied-gardens",
+    "label": "Allied Gardens",
+    "aliases": [
+      "Allied Gardens",
+      "alliedgardens"
+    ]
+  },
+  {
+    "id": "star-park",
+    "label": "Star Park",
+    "aliases": [
+      "Star Park",
+      "starpark"
+    ]
+  },
+  {
+    "id": "mathewson-park",
+    "label": "Mathewson Park",
+    "aliases": [
+      "Mathewson Park",
+      "mathewsonpark"
+    ]
+  },
+  {
+    "id": "vetter-park",
+    "label": "Vetter Park",
+    "aliases": [
+      "Vetter Park",
+      "vetterpark"
+    ]
+  }
+]

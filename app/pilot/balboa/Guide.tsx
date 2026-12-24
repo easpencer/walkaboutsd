@@ -53,8 +53,8 @@ export default function Guide({ walk, locationReviewed }: { walk: WalkRoute; loc
   }, [])
 
   function start() {
-    const id = typeof crypto?.randomUUID === 'function'
-      ? crypto.randomUUID()
+    const id = typeof globalThis.crypto?.randomUUID === 'function'
+      ? globalThis.crypto.randomUUID()
       : 'local-' + Date.now().toString(36)
     session.current = { id, expiresAt: Date.now() + 8 * 3600000, index: 0 }
     setIndex(0)
@@ -117,12 +117,12 @@ export default function Guide({ walk, locationReviewed }: { walk: WalkRoute; loc
 
   function confirmStop() {
     const s = session.current
-    if (!s || phase !== 'walking') return
+    if (!s || phase !== 'walking' || index !== s.index) return
     if (Date.now() >= s.expiresAt) { finish('ended'); return }
     const next = s.index + 1
     setNearby(false)
     setIndex(next)
-    if (next === walk.waypoints.length) { finish('complete'); return }
+    if (next >= walk.waypoints.length) { finish('complete'); return }
     s.index = next
   }
 
@@ -160,7 +160,7 @@ export default function Guide({ walk, locationReviewed }: { walk: WalkRoute; loc
           <h2 className={styles.landmark}>{waypoint.title}</h2>
           <p>{waypoint.description}</p>
           <p className={styles.nearby} role="status">{nearby ? 'You may be near this landmark. Confirm when safely stopped.' : ''}</p>
-          <button className={styles.primary} onClick={confirmStop}>Mark stop visited</button>
+          <button className={styles.primary} onClick={confirmStop} aria-label={`Mark ${waypoint.title} visited`}>Mark stop visited</button>
           {locationReviewed ? (
             <button className={styles.secondary} onClick={locationStatus === 'active' ? stopLocation : enableLocation}>
               {locationStatus === 'active' ? 'Pause nearby guidance' : 'Enable nearby guidance'}

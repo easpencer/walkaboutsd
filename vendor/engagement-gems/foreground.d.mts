@@ -1,0 +1,2 @@
+import type {MotionContext,Target} from "./motion.mjs";
+export function createForegroundMotion(options:{geo:Geolocation;document:Document;clock?:()=>number;context:()=>Omit<MotionContext,"now"|"foreground">;targets:()=>Target[];onPrompt:(prompt:{targetId:string;revision:string;kind:Target["kind"]})=>void;onStatus?:(status:string)=>void}):{start(options?:{userGesture?:boolean}):boolean;stop():void;reconcile():void;dispose():void};

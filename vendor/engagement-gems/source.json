@@ -1,0 +1,31 @@
+{
+  "source": "center4health/ResilientHub2",
+  "commit": "38c423c5ea9145704ad197c650a999379a547d9f",
+  "version": "0.4.0",
+  "files": {
+    "index.mjs": {
+      "source": "index.mjs",
+      "blob": "4a95b5ae551b3e576220406430bb2986142176e3"
+    },
+    "index.d.mts": {
+      "source": "index.d.ts",
+      "blob": "a9647cc09a85781f6c51e13561391a48a25d37e9"
+    },
+    "motion.mjs": {
+      "source": "motion.mjs",
+      "blob": "4db82283220e26a681a59975d25197091e3120e8"
+    },
+    "motion.d.mts": {
+      "source": "motion.d.mts",
+      "blob": "77365b8ecc8460cf793c3d774523e8ecdb93f7ef"
+    },
+    "foreground.mjs": {
+      "source": "foreground.mjs",
+      "blob": "96008e28297dd83f43c1e19470e9a8c78f27166f"
+    },
+    "foreground.d.mts": {
+      "source": "foreground.d.mts",
+      "blob": "e66a73fdfd6493fce38efce4cfe769a2063245c0"
+    }
+  }
+}

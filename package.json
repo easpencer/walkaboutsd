@@ -8,7 +8,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "prebuild": "node vendor/engagement-gems/verify.mjs",
+    "verify:gems": "node vendor/engagement-gems/verify.mjs"
   },
   "keywords": [
     "san-diego",

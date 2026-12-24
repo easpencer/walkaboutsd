@@ -1,0 +1,9 @@
+# Balboa Park guide pilot
+
+Private draft branch; no public home page, navigation, middleware or access-control changes. `/pilot/balboa` returns 404 unless server-side `WALKABOUT_GUIDE_PILOT=true` is configured on a designated preview environment. Do not set this flag in production. Manual mode consumes the existing `balboa-cultural` route data, with explicit start, self-paced landmark reading, manual visited confirmation, end and new session. No fabricated route geometry, navigation, ETA, audio, location history or native Live Activity claim.
+
+Location mode additionally requires `WALKABOUT_BALBOA_LOCATIONS_REVIEWED=true` after a local reviewer verifies coordinates, public access, safe locations and current route conditions. GPS is optional, foreground only, on a separate user tap; Motion can suggest nearby presence but never mark a visit. No safety or warning feed is connected; the pilot is a passive guide, not a navigation/safety system. Use only while safely stopped. No location transmission. Stops on hidden page, end, revoked permission or expiry. Manual mode remains available.
+
+The six consumer files are imported without changes from the canonical Hub Engagement Gems revision 38c423c5ea9145704ad197c650a999379a547d9f; source manifest checks Git blob identity. `npm run verify:gems`, `npm run type-check` and `npm run build` must pass before release (existing Next config ignores type errors in build, so check separately). Physical phone walking replay and permission testing required. Next: connect host-native Glance only after the web guide and location consent path pass; no implicit native startup.
+
+Current validation: six of six Git blob IDs match the upstream pin. Next.js build, runtime, location, physical walk and native compilation have not yet been executed. No deploy or credentials changed.
